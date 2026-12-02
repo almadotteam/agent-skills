@@ -46,7 +46,7 @@ the user to accept or dismiss the batch afterward:
 
 ## Designing the topic schema
 
-Topic types are created in the Alma console (Console → Schema), not through a
+Topic types are created in Alma's Knowledge (the + beside Topic types), not through a
 tool. Your deliverable is a schema spec the user applies there: for each entity
 type from question 3, a name, a one-line description, and the fields a dossier
 should carry — each field with a type and a note on where the value comes from.
