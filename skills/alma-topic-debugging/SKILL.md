@@ -65,7 +65,7 @@ surface it to the user.
   returns the existing topic — merge intent onto the existing dossier rather
   than working around the refusal with a variant name.
 - Wrong facts on a dossier: propose a correction with
-  `alma_propose_topic_update` rather than editing history; the review step is
+  `alma_record_topic_update` rather than editing history; the review step is
   the safety net.
 
 ## Report format
