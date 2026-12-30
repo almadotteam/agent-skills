@@ -60,6 +60,28 @@ projects, so read them before searching:
 An empty or failed search does not mean the topics lack the answer, so check
 them before saying there is none.
 
+## A topic's page
+
+A topic's page is the text its editor shows in Alma. It is not the topic's
+`spec_text`, which is the topic's instructions to Alma, and not its facts or
+timeline.
+
+1. `alma_get_topic_page` returns the page's `body` as markdown and the
+   `revision_id` it stands at. An empty page answers `revision_id: null` and
+   `body: ""`.
+2. `alma_update_topic_page` saves an edit with that `revision_id` as
+   `based_on_revision_id` and a new `edit_id` (a UUID): either the whole
+   edited `body`, or one `passage` to `replace`, `insert_after` or `delete`,
+   named by a `quote` copied exactly from it (found once on the page) or by
+   its `block_id` (`include_passages` on the read). Prefer a passage for a
+   small change, so the rest of the page is neither resent nor credited to
+   you. The edit is yours in the page's Versions, shown with this client's
+   name. If the page changed since you read it, nothing is saved: read it
+   again and re-apply the edit. Send the same `edit_id` only to retry the
+   same edit after a lost answer. Passages you cannot read are kept.
+3. `alma_create_topic` makes a Note. `access: "creator_only"` makes it yours
+   alone from the moment it exists, and `body` writes its first page.
+
 ## Conduct
 
 - Mutating tools may pause for human approval inside Alma rather than failing —
